@@ -9,6 +9,24 @@ it makes. Every number the table prints is also written, with its full value, to
     numbers are the same in SAS**. 14 more differ for a known reason that the check reproduces from the SAS numbers;
     1 is a statistic no macro computes. [What the proof shows](explanation/proof.md)
 
+<div class="sapling-film">
+<video class="film-wide" controls preload="none" playsinline poster="film/sapling-sas-poster.jpg" aria-label="Sapling SAS macros: the film, 72 seconds, no sound">
+<source src="film/sapling-sas.mp4" type="video/mp4">
+</video>
+<video class="film-tall" controls preload="none" playsinline poster="film/sapling-sas-vertical-poster.jpg" aria-label="Sapling SAS macros: the film, 46 seconds, no sound">
+<source src="film/sapling-sas-vertical.mp4" type="video/mp4">
+</video>
+</div>
+
+<style>
+.sapling-film video { width: 100%; border-radius: 6px; }
+.sapling-film .film-tall { display: none; max-width: 360px; margin: 0 auto; }
+@media (max-width: 600px) {
+  .sapling-film .film-wide { display: none; }
+  .sapling-film .film-tall { display: block; }
+}
+</style>
+
 A table of age and sex by treatment, from the [example data](tutorial/index.md#the-example-data):
 
 ```sas
