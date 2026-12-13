@@ -4,6 +4,8 @@ Makes a summary table of the subjects in one call, such as demographics: one blo
 
 **Procedure:** none of its own (those of %describe, %freq, %table) · **Family:** [Tables in one call](index.md#onecall)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/table_summary.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/table_summary.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/table_summary.sas)
+
 ## Syntax
 
 ```sas
@@ -230,4 +232,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %table_summary](https://github.com/datastep-labs/sapling-sas/blob/main/macros/table_summary.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

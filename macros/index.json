@@ -1,6 +1,6 @@
 {
  "schema": "sapling.sas-macros/1",
- "version": "1.10.0",
+ "version": "1.11.0",
  "style": "docs/sas-style.md",
  "globals": {
   "spl_root": "the folder of the study on the SAS server (the one line a program sets: %LET spl_root = ...;)",
@@ -10,6 +10,158 @@
   "spl_quiet": "yes: no begin and end lines of the macros in the log (%LET spl_quiet = yes; before the calls)"
  },
  "macros": [
+  {
+   "name": "_spl_adam",
+   "file": "sas/macros/_spl_adam.sas",
+   "kind": "inner",
+   "purpose": "Checks the input type and the columns a derivation needs before reading records. A new variable cannot silently overwrite a source column. The _sa_ prefix belongs to the derivation.",
+   "procedure": "",
+   "proven": "",
+   "output": "TEXT: 1 on success or 0 on a conflict, with a diagnostic.",
+   "des": "Check the inputs and reserved names of a derivation",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "_macro",
+     "default": "",
+     "required": true,
+     "description": "The calling macro"
+    },
+    {
+     "name": "_ds",
+     "default": "",
+     "required": true,
+     "description": "The source data set"
+    },
+    {
+     "name": "_char",
+     "default": "",
+     "required": false,
+     "description": "Required character columns"
+    },
+    {
+     "name": "_num",
+     "default": "",
+     "required": false,
+     "description": "Required numeric columns"
+    },
+    {
+     "name": "_vars",
+     "default": "",
+     "required": false,
+     "description": "Required columns of either type"
+    },
+    {
+     "name": "_new",
+     "default": "",
+     "required": false,
+     "description": "New column names to reserve"
+    },
+    {
+     "name": "_out",
+     "default": "",
+     "required": false,
+     "description": "The separate output data set"
+    }
+   ],
+   "example": "%IF not %_spl_adam(adam_date, vs, _char=vsdtc, _new=adt) %THEN %RETURN;"
+  },
+  {
+   "name": "_spl_adjoin",
+   "file": "sas/macros/_spl_adjoin.sas",
+   "kind": "inner",
+   "purpose": "Attaches the treatment fields of one subject record to each analysis record and checks source keys. Retains the order of the source records within each subject by sequence.",
+   "procedure": "",
+   "proven": "",
+   "output": "CODE: a sorted merge. Sets the caller flag invalid to 1 if either key is missing or repeated, or a subject is unmatched.",
+   "des": "Check keys and attach single period subject data",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "_owner",
+     "default": "",
+     "required": true,
+     "description": "The calling macro"
+    },
+    {
+     "name": "_rows",
+     "default": "",
+     "required": true,
+     "description": "The input data set"
+    },
+    {
+     "name": "_sl",
+     "default": "",
+     "required": true,
+     "description": "The subject data set"
+    },
+    {
+     "name": "_seq",
+     "default": "",
+     "required": true,
+     "description": "The numeric sequence variable"
+    },
+    {
+     "name": "_to",
+     "default": "",
+     "required": true,
+     "description": "The joined data set"
+    }
+   ],
+   "example": "%_spl_adjoin(adam_ae, ae, adsl, aeseq, _adam_ae_join)"
+  },
+  {
+   "name": "_spl_adkey",
+   "file": "sas/macros/_spl_adkey.sas",
+   "kind": "inner",
+   "purpose": "Defines the length of each subject identifier from both sources before a join. Use after validating their types.",
+   "procedure": "",
+   "proven": "",
+   "output": "TEXT: A LENGTH statement for the two character keys.",
+   "des": "Reserve the longer subject key width from both source tables",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "_a",
+     "default": "",
+     "required": true,
+     "description": "The first input data set"
+    },
+    {
+     "name": "_b",
+     "default": "",
+     "required": true,
+     "description": "The second input data set"
+    }
+   ],
+   "example": "%_spl_adkey(dm, ex)"
+  },
+  {
+   "name": "_spl_adwork",
+   "file": "sas/macros/_spl_adwork.sas",
+   "kind": "inner",
+   "purpose": "Refuses a derivation if one level names may write outside WORK, a scratch name is already in use, or the output is a scratch name. Checks before the calling macro creates or deletes any tables.",
+   "procedure": "",
+   "proven": "",
+   "output": "TEXT: 1 on success or 0 on a conflict, with a diagnostic.",
+   "des": "Reserve scratch data sets without overwriting existing tables",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "_macro",
+     "default": "",
+     "required": true,
+     "description": "The calling macro"
+    },
+    {
+     "name": "_out",
+     "default": "",
+     "required": true,
+     "description": "The separate output data set"
+    }
+   ],
+   "example": "%IF not %_spl_adwork(adam_date, adt_out) %THEN %RETURN;"
+  },
   {
    "name": "_spl_arg",
    "file": "sas/macros/_spl_arg.sas",
@@ -535,6 +687,44 @@
    "example": "%_spl_folder(print, %SUPERQ(file).rtf)"
   },
   {
+   "name": "_spl_isodate",
+   "file": "sas/macros/_spl_isodate.sas",
+   "kind": "inner",
+   "purpose": "Reads a local calendar date without converting time zones. Accepts year, year and month, full date and a full date with ISO time. Rejects invalid calendar components.",
+   "procedure": "",
+   "proven": "",
+   "output": "CODE: a DATA step fragment. Sets _sa_invalid on malformed input and records the precision of imputation.",
+   "des": "Read an ISO date with explicit partial date handling",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "_dtc",
+     "default": "",
+     "required": true,
+     "description": "The source character variable"
+    },
+    {
+     "name": "_day",
+     "default": "",
+     "required": true,
+     "description": "The numeric date to assign"
+    },
+    {
+     "name": "_flag",
+     "default": "",
+     "required": true,
+     "description": "The imputation flag to assign"
+    },
+    {
+     "name": "_rule",
+     "default": "",
+     "required": false,
+     "description": "none, first or last for a partial date"
+    }
+   ],
+   "example": "%_spl_isodate(vsdtc, adt, adtf, _rule=none)"
+  },
+  {
    "name": "_spl_levels",
    "file": "sas/macros/_spl_levels.sas",
    "kind": "inner",
@@ -975,6 +1165,508 @@
     }
    ],
    "example": "%_spl_windows(windows, windows, day, _windows_rows)"
+  },
+  {
+   "name": "adam_adsl",
+   "file": "sas/macros/adam_adsl.sas",
+   "kind": "adam",
+   "purpose": "Builds a single period subject data set from DM and qualifying EX records. Keeps every DM subject and separate planned and actual treatments. The caller specifies which EX records count, including the rule for placebo. Optional SAFFL uses that same rule. Exposure dates must be complete.",
+   "procedure": "PROC SORT, DATA step, MERGE",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: one row per DM subject, TRT01P, TRT01A, TRTSDT, TRTEDT, FEXSEQ and LEXSEQ for source tracing, and optionally SAFFL. With endrule=start, TRTEDTF is Y if the selected end date was wholly imputed. Unexposed subjects retain missing dates.",
+   "des": "Derive single period subjects from DM and EX",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "DM with the required ADSL demographic variables"
+    },
+    {
+     "name": "from",
+     "default": "",
+     "required": true,
+     "description": "EX with EXSEQ, EXSTDTC and EXENDTC"
+    },
+    {
+     "name": "where",
+     "default": "",
+     "required": true,
+     "description": "Condition selecting qualifying EX records, including any placebo rule"
+    },
+    {
+     "name": "planned",
+     "default": "arm",
+     "required": false,
+     "description": "Character source of planned treatment in DM"
+    },
+    {
+     "name": "actual",
+     "default": "actarm",
+     "required": false,
+     "description": "Character source of actual treatment in DM"
+    },
+    {
+     "name": "endrule",
+     "default": "require",
+     "required": false,
+     "description": "require: a complete end date or start: use the start when the end is absent"
+    },
+    {
+     "name": "safety",
+     "default": "none",
+     "required": false,
+     "description": "none or exposed to derive SAFFL from qualifying EX"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _adam_adsl_*"
+    }
+   ],
+   "example": "DATA ex_dm;\n  studyid = 'DEMO';\n  siteid  = '01';\n  age     = 61;\n  ageu    = 'YEARS';\n  sex     = 'F';\n  race    = 'ASIAN';\n  arm     = 'Active';\n  actarm  = arm;\n  usubjid = 'DEMO-01';\n  subjid  = '01';\n  OUTPUT;\n  usubjid = 'DEMO-02';\n  subjid  = '02';\n  OUTPUT;\nRUN;\nDATA ex_dose;\n  studyid = 'DEMO';\n  usubjid = 'DEMO-01';\n  exseq   = 1;\n  exdose  = 2;\n  exstdtc = '2024-03-01';\n  exendtc = '2024-03-14';\nRUN;\n* Keep both subjects and flag only the exposed subject.;\n%adam_adsl(\n      data   = work.ex_dm\n    , from   = work.ex_dose\n    , where  = (exdose > 0)\n    , safety = exposed\n    , out    = ex_subjects\n )",
+   "outputs": [
+    "examples/adam_adsl.txt"
+   ]
+  },
+  {
+   "name": "adam_ae",
+   "file": "sas/macros/adam_ae.sas",
+   "kind": "adam",
+   "purpose": "Builds a single period adverse event analysis data set from AE and ADSL. Keeps AESEQ, the original terms and date text. By default no treatment emergent rule is assumed. The optional onset rule uses the inclusive interval from first exposure through the specified number of days after last exposure. It does not assess worsening or causality.",
+   "procedure": "PROC SORT, DATA step, MERGE",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: a data set with the original AE record, ASEQ, TRTP, TRTA, TRTSDT, TRTEDT, ASTDT, AENDT, ASTDY and AENDY. With days=, TRTEMFL is Y or N for evaluable onset, blank with TEUNKFL=Y for unknown dates.",
+   "des": "Attach treatment and analysis dates to adverse events",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "AE with AESEQ, AESTDTC and AEENDTC"
+    },
+    {
+     "name": "from",
+     "default": "",
+     "required": true,
+     "description": "Single period ADSL with exposure dates"
+    },
+    {
+     "name": "days",
+     "default": "none",
+     "required": false,
+     "description": "none or a nonnegative integer for the onset window after last exposure"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _adam_ae_*"
+    }
+   ],
+   "example": "DATA ex_sl;\n  studyid = 'DEMO';\n  usubjid = '01';\n  trt01p  = 'Active';\n  trt01a  = 'Active';\n  trtsdt  = '01MAR2024'D;\n  trtedt  = '31MAR2024'D;\nRUN;\nDATA ex_ae;\n  studyid = 'DEMO';\n  usubjid = '01';\n  aeseq   = 7;\n  aeterm  = 'Example event';\n  aestdtc = '2024-04-04';\n  aeendtc = '2024-04-05';\nRUN;\n* Use the prespecified seven day follow up interval.;\n%adam_ae(\n      data = work.ex_ae\n    , from = work.ex_sl\n    , days = 7\n    , out  = ex_events\n )",
+   "outputs": [
+    "examples/adam_ae.txt"
+   ]
+  },
+  {
+   "name": "adam_bds",
+   "file": "sas/macros/adam_bds.sas",
+   "kind": "adam",
+   "purpose": "Builds observed single period BDS records from an SDTM findings domain such as VS or LB. The mapping explicitly identifies each analysis parameter by test, standardized unit and optionally a qualifier. Accepts one standardized value type per call. Stops on duplicate source keys, ambiguous mappings or unmatched records.",
+   "procedure": "PROC SORT, DATA step, MERGE",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: a data set retaining the source, with ASEQ, PARAMCD, PARAM, AVAL or AVALC, ADT, ADY, TRTP, TRTA, TRTSDT, TRTEDT, SRCDOM, SRCVAR and SRCSEQ. A partial date leaves ADT and ADY missing.",
+   "des": "Map SDTM findings to observed BDS rows",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "The input SDTM findings domain"
+    },
+    {
+     "name": "from",
+     "default": "",
+     "required": true,
+     "description": "Single period ADSL with TRT01P, TRT01A, TRTSDT and TRTEDT"
+    },
+    {
+     "name": "where",
+     "default": "",
+     "required": false,
+     "description": "Condition selecting the findings to map"
+    },
+    {
+     "name": "domain",
+     "default": "",
+     "required": true,
+     "description": "Two letter domain prefix, for example VS or LB"
+    },
+    {
+     "name": "map",
+     "default": "",
+     "required": true,
+     "description": "Data set with character TESTCD, UNIT, PARAMCD, PARAM and optionally QUALVAL"
+    },
+    {
+     "name": "qual",
+     "default": "",
+     "required": false,
+     "description": "Character qualifier such as vspos to match to QUALVAL"
+    },
+    {
+     "name": "kind",
+     "default": "numeric",
+     "required": false,
+     "description": "Numeric for standard numeric results or character for standard character results"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _adam_bds_*"
+    }
+   ],
+   "example": "DATA ex_sl;\n  studyid = 'DEMO';\n  usubjid = '01';\n  trt01p  = 'Active';\n  trt01a  = 'Active';\n  trtsdt  = '01MAR2024'D;\n  trtedt  = '31MAR2024'D;\nRUN;\nDATA ex_vs;\n  studyid  = 'DEMO';\n  usubjid  = '01';\n  vsseq    = 3;\n  vstestcd = 'SYSBP';\n  vsstresn = 132;\n  vsstresu = 'mmHg';\n  vsdtc    = '2024-03-08';\nRUN;\nDATA ex_map;\n  testcd  = 'SYSBP';\n  unit    = 'mmHg';\n  paramcd = 'SBP';\n  param   = 'Systolic Blood Pressure (mmHg)';\nRUN;\n* Map an observed result to a parameter with units.;\n%adam_bds(\n      data   = work.ex_vs\n    , from   = work.ex_sl\n    , domain = VS\n    , map    = ex_map\n    , out    = ex_bds\n )",
+   "outputs": [
+    "examples/adam_bds.txt"
+   ]
+  },
+  {
+   "name": "adam_change",
+   "file": "sas/macros/adam_change.sas",
+   "kind": "adam",
+   "purpose": "Selects the latest eligible nonmissing baseline per group. A tie uses the highest sequence. The caller defines baseline and change eligibility separately. Carries the observed baseline to every record and derives change on eligible nonbaseline rows. Does not divide by zero.",
+   "procedure": "PROC SORT, DATA step, MERGE",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: a data set in the original order with ABLFL, BASE, CHG and PCHG. Without a baseline these variables remain missing. Group by BASETYPE as well when the study has multiple baseline definitions.",
+   "des": "Select a baseline and derive changes within each group",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "Observed numeric BDS data with AVAL"
+    },
+    {
+     "name": "where",
+     "default": "",
+     "required": true,
+     "description": "Condition identifying eligible baseline records"
+    },
+    {
+     "name": "by",
+     "default": "studyid usubjid paramcd",
+     "required": false,
+     "description": "Grouping keys, including any period and baseline type"
+    },
+    {
+     "name": "date",
+     "default": "adt",
+     "required": false,
+     "description": "Numeric order variable such as adt or adtm"
+    },
+    {
+     "name": "seq",
+     "default": "aseq",
+     "required": false,
+     "description": "Numeric sequence breaking ties on the same date"
+    },
+    {
+     "name": "post",
+     "default": "",
+     "required": true,
+     "description": "Condition specifying the rows for change"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _adam_change_*"
+    }
+   ],
+   "example": "DATA ex_measures;\n  studyid = 'DEMO';\n  usubjid = '01';\n  paramcd = 'SBP';\n  DO aseq = 1 TO 3;\n    ady  = CHOOSEN(aseq, -1, 7, 9);\n    adt  = CHOOSEN(aseq, '29FEB2024'D, '07MAR2024'D, '09MAR2024'D);\n    aval = CHOOSEN(aseq, 120, 132, 117);\n    OUTPUT;\n  END;\nRUN;\n* Use the last pre-treatment result for post-treatment changes.;\n%adam_change(\n      data  = work.ex_measures\n    , where = (NOT MISSING(ady) AND ady < 0)\n    , post  = (ady > 0)\n    , out   = ex_change\n )",
+   "outputs": [
+    "examples/adam_change.txt"
+   ]
+  },
+  {
+   "name": "adam_check",
+   "file": "sas/macros/adam_check.sas",
+   "kind": "adam",
+   "purpose": "Checks structural invariants of the single period data sets produced by this library. Reviews keys, treatment order, observed source uniqueness, parameter maps, relative days and optional baseline and visit controls. These focused checks supplement study rules and a full conformance review.",
+   "procedure": "PROC SORT, DATA step, MERGE",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: a data set with STUDYID, USUBJID, QCROW (input row), QCSTATUS and QCISSUE. Each failing record lists the issues to investigate. No input rows is a failure. Missing or mistyped required columns stop the call.",
+   "des": "Check keys, traceability, dates and derivation consistency",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "The analysis data set to check"
+    },
+    {
+     "name": "kind",
+     "default": "",
+     "required": true,
+     "description": "ADSL, BDS for numeric, BDSC for character or ADAE"
+    },
+    {
+     "name": "changes",
+     "default": "no",
+     "required": false,
+     "description": "yes: check numeric BASE, ABLFL, CHG and PCHG"
+    },
+    {
+     "name": "visitqc",
+     "default": "no",
+     "required": false,
+     "description": "yes: check visit assignment and ANL01FL"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _adam_check_*"
+    }
+   ],
+   "example": "DATA ex_check;\n  studyid = 'DEMO';\n  usubjid = '01';\n  subjid  = '01';\n  siteid  = 'A';\n  age     = 61;\n  ageu    = 'YEARS';\n  sex     = 'F';\n  race    = 'ASIAN';\n  arm     = 'Active';\n  trt01p  = arm;\n  trt01a  = arm;\n  trtsdt  = '01MAR2024'D;\n  trtedt  = '31MAR2024'D;\nRUN;\n* Check unique subject keys and treatment dates.;\n%adam_check(\n      data = work.ex_check\n    , kind = ADSL\n    , out  = ex_checked\n )",
+   "outputs": [
+    "examples/adam_check.txt"
+   ]
+  },
+  {
+   "name": "adam_compare",
+   "file": "sas/macros/adam_compare.sas",
+   "kind": "adam",
+   "purpose": "Compares specified columns of two independent data sets by a complete unique key. Returns a result for each key, including missing or duplicate keys and records present on just one side. Numeric values use an absolute tolerance. Character and special missing values compare exactly under SAS equality. Two empty inputs fail.",
+   "procedure": "PROC SORT, DATA step, MERGE",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: a data set with the key, NPROD, NREF, QCSTATUS and QCISSUE. A value mismatch gives one row per differing variable with QCVAR, QCPROD and QCREF. Use only a newly completed result. Any FAIL requires investigation.",
+   "des": "Check a result independently by unique keys and values",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "Production data set"
+    },
+    {
+     "name": "from",
+     "default": "",
+     "required": true,
+     "description": "Independently programmed reference data set"
+    },
+    {
+     "name": "by",
+     "default": "",
+     "required": true,
+     "description": "Complete keys in matching order, separated by blanks"
+    },
+    {
+     "name": "vars",
+     "default": "",
+     "required": true,
+     "description": "Analysis variables to check, excluding the keys"
+    },
+    {
+     "name": "tol",
+     "default": "0",
+     "required": false,
+     "description": "Absolute numeric tolerance, zero means exact"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _adam_compare_*"
+    }
+   ],
+   "example": "DATA ex_prod;\n  usubjid = '01';\n  count   = 3;\n  OUTPUT;\n  usubjid = '02';\n  count   = 6;\n  OUTPUT;\nRUN;\nDATA ex_ref;\n  usubjid = '01';\n  count   = 4;\nRUN;\n* Identify the changed count and the missing second subject.;\n%adam_compare(\n      data = work.ex_prod\n    , from = work.ex_ref\n    , by   = usubjid\n    , vars = count\n    , out  = ex_diffs\n )",
+   "outputs": [
+    "examples/adam_compare.txt"
+   ]
+  },
+  {
+   "name": "adam_date",
+   "file": "sas/macros/adam_date.sas",
+   "kind": "adam",
+   "purpose": "Derives a numeric analysis date from an ISO 8601 SDTM date or local timestamp. Partial dates stay missing unless the caller selects the first or last possible date. Invalid dates stop the call. With an anchor, the anchor is day 1 and the preceding day is -1.",
+   "procedure": "DATA step",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: the input data set with the date, imputation flag and optional relative day. Original date text is preserved.",
+   "des": "Convert SDTM dates and derive analysis days",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "The source data set"
+    },
+    {
+     "name": "date",
+     "default": "",
+     "required": true,
+     "description": "Character date column such as aestdtc"
+    },
+    {
+     "name": "anchor",
+     "default": "",
+     "required": false,
+     "description": "Numeric reference date such as trtsdt"
+    },
+    {
+     "name": "partial",
+     "default": "none",
+     "required": false,
+     "description": "none, first or last for an incomplete date"
+    },
+    {
+     "name": "day",
+     "default": "adt",
+     "required": false,
+     "description": "New numeric date column"
+    },
+    {
+     "name": "flagvar",
+     "default": "adtf",
+     "required": false,
+     "description": "New imputation flag, M for year and D for month precision"
+    },
+    {
+     "name": "relday",
+     "default": "ady",
+     "required": false,
+     "description": "New relative day column when anchor= is given"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _adam_date_*"
+    }
+   ],
+   "example": "DATA ex_dates;\n  aestdtc = '2024-02';\n  trtsdt  = '01MAR2024'D;\nRUN;\n* Use month end for an explicitly specified sensitivity analysis.;\n%adam_date(\n      data    = work.ex_dates\n    , date    = aestdtc\n    , anchor  = trtsdt\n    , partial = last\n    , day     = astdt\n    , flagvar = astdtf\n    , relday  = astdy\n    , out     = ex_dated\n )",
+   "outputs": [
+    "examples/adam_date.txt"
+   ]
+  },
+  {
+   "name": "adam_visit",
+   "file": "sas/macros/adam_visit.sas",
+   "kind": "adam",
+   "purpose": "Maps analysis days to disjoint inclusive windows supplied by the caller. Marks one eligible record closest to target per group and window. The caller chooses earlier or later for equidistant days. Within one day the smaller sequence wins. Days -1 and 1 are one day apart. Retains every input record.",
+   "procedure": "PROC SORT, DATA step, MERGE",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: a data set in source order with AVISIT, AVISITN, AWRANGE, AWLO, AWHI, AWTARGET, AWTDIFF, AWU and ANL01FL. Out of window days have no assigned visit.",
+   "des": "Assign analysis windows and select one record per visit",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "BDS records with ADY"
+    },
+    {
+     "name": "from",
+     "default": "",
+     "required": true,
+     "description": "Windows with AVISIT, AVISITN, AWLO, AWHI and AWTARGET"
+    },
+    {
+     "name": "where",
+     "default": "",
+     "required": true,
+     "description": "Condition identifying eligible analysis records"
+    },
+    {
+     "name": "by",
+     "default": "studyid usubjid paramcd",
+     "required": false,
+     "description": "Group columns, including any analysis strata"
+    },
+    {
+     "name": "seq",
+     "default": "aseq",
+     "required": false,
+     "description": "Numeric sequence used to break same day ties"
+    },
+    {
+     "name": "tie",
+     "default": "",
+     "required": true,
+     "description": "earlier or later for equidistant days"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _adam_visit_*"
+    }
+   ],
+   "example": "DATA ex_measures;\n  studyid = 'DEMO';\n  usubjid = '01';\n  paramcd = 'SBP';\n  DO aseq = 1 TO 3;\n    ady  = CHOOSEN(aseq, -1, 7, 9);\n    adt  = CHOOSEN(aseq, '29FEB2024'D, '07MAR2024'D, '09MAR2024'D);\n    aval = CHOOSEN(aseq, 120, 132, 117);\n    OUTPUT;\n  END;\nRUN;\nDATA ex_windows;\n  avisit   = 'Week 1';\n  avisitn  = 1;\n  awlo     = 6;\n  awhi     = 10;\n  awtarget = 8;\nRUN;\n* Resolve a tie between Days 7 and 9 in favour of Day 9.;\n%adam_visit(\n      data  = work.ex_measures\n    , from  = work.ex_windows\n    , where = (NOT MISSING(aval))\n    , tie   = later\n    , out   = ex_visits\n )",
+   "outputs": [
+    "examples/adam_visit.txt"
+   ]
   },
   {
    "name": "adjust",
@@ -5276,6 +5968,106 @@
    "example": "* Draws the ALT at Week 24 against its baseline, with the line where the two are equal.;\n%scatterplot(\n     data     = adlb\n   , columns  = t14_2_1_cols\n   , where    = (paramcd = 'ALT' AND avisit = 'Week 24')\n   , x        = base\n   , y        = aval\n   , by       = trt01a\n   , identity = yes\n   , file     = &spl_out./figures/f_alt_scat\n   , out      = f_alt_scat\n )",
    "outputs": [
     "examples/scatterplot.png"
+   ]
+  },
+  {
+   "name": "sdtm_inventory",
+   "file": "sas/macros/sdtm_inventory.sas",
+   "kind": "adam",
+   "purpose": "Lists the physical columns of selected SDTM members with their types, lengths, labels and formats. Use this inventory to check mappings before deriving analysis data. No subject values are read.",
+   "procedure": "PROC CONTENTS, PROC SORT",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: a data set with one row per domain and source column in physical order.",
+   "des": "Inventory selected source columns without subject data",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "lib",
+     "default": "",
+     "required": true,
+     "description": "Assigned library to inspect, for example sdtm"
+    },
+    {
+     "name": "domains",
+     "default": "",
+     "required": true,
+     "description": "Space separated list of member names"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "Output data set for the inventory"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _sdtm_inventory_*"
+    }
+   ],
+   "example": "DATA ex_dm;\n  LENGTH studyid usubjid $12;\n  studyid = 'DEMO';\n  usubjid = '01';\nRUN;\n* Inspect the available columns before mapping a domain.;\n%sdtm_inventory(\n      lib     = work\n    , domains = ex_dm\n    , out     = ex_catalog\n )",
+   "outputs": [
+    "examples/sdtm_inventory.txt"
+   ]
+  },
+  {
+   "name": "sdtm_supp",
+   "file": "sas/macros/sdtm_supp.sas",
+   "kind": "adam",
+   "purpose": "Adds selected character qualifiers from a SUPP domain by study and subject, with an optional numeric parent sequence. Requires one parent per key. A missing qualifier stays blank. Duplicate or orphan values and name collisions stop the call.",
+   "procedure": "PROC SORT, DATA step, MERGE",
+   "proven": "Synthetic cases with expected results, ran on SAS 9.4 M9, 13DEC2026",
+   "output": "OUT: the parent data set in its original order, plus one character column per requested QNAM. The original parent and supplemental data remain intact.",
+   "des": "Join supplemental qualifiers by parent key",
+   "date": "13DEC2026",
+   "parameters": [
+    {
+     "name": "data",
+     "default": "",
+     "required": true,
+     "description": "Parent domain such as DM or AE"
+    },
+    {
+     "name": "from",
+     "default": "",
+     "required": true,
+     "description": "SUPP data with RDOMAIN, IDVAR, IDVARVAL, QNAM and QVAL"
+    },
+    {
+     "name": "domain",
+     "default": "",
+     "required": true,
+     "description": "Parent domain code in RDOMAIN"
+    },
+    {
+     "name": "idvar",
+     "default": "",
+     "required": false,
+     "description": "Parent sequence such as aeseq or omit for DM"
+    },
+    {
+     "name": "qnam",
+     "default": "",
+     "required": true,
+     "description": "Space separated QNAM values, each a new column"
+    },
+    {
+     "name": "out",
+     "default": "",
+     "required": true,
+     "description": "A separate output data set"
+    },
+    {
+     "name": "debug",
+     "default": "no",
+     "required": false,
+     "description": "yes: keep the work data sets _sdtm_supp_*"
+    }
+   ],
+   "example": "DATA ex_ae;\n  studyid = 'DEMO';\n  usubjid = '01';\n  aeseq   = 7;\nRUN;\nDATA ex_supp;\n  studyid  = 'DEMO';\n  usubjid  = '01';\n  rdomain  = 'AE';\n  idvar    = 'AESEQ';\n  idvarval = '7';\n  qnam     = 'REVIEW';\n  qval     = 'Y';\nRUN;\n* Add a supplemental qualifier to its parent event.;\n%sdtm_supp(\n      data   = work.ex_ae\n    , from   = work.ex_supp\n    , domain = AE\n    , idvar  = aeseq\n    , qnam   = review\n    , out    = ex_updated\n )",
+   "outputs": [
+    "examples/sdtm_supp.txt"
    ]
   },
   {

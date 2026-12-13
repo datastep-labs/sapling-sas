@@ -4,6 +4,8 @@ Adds the adjusted p-values of a family of pairs of groups to a result: one row p
 
 **Procedure:** PROC MULTTEST (INPVALUES=); a DATA step · **Family:** [Test the groups](index.md#tests)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/adjust.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/adjust.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/adjust.sas)
+
 ## Syntax
 
 ```sas
@@ -134,4 +136,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %adjust](https://github.com/datastep-labs/sapling-sas/blob/main/macros/adjust.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

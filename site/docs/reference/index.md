@@ -11,6 +11,23 @@ Set up a program and read the data.
 | [%study](study.md) | Starts a program: sets the study, the program and the output folder, opens the ADaM library, sets the options. |
 | [%import_xpt](import_xpt.md) | Copies SAS transport files (XPORT version 5, .xpt) into SAS data sets in a folder. |
 
+## Build ADaM from SDTM {#sdtm}
+
+Inspect the sources, set study rules, derive one treatment period and compare results by key.
+
+| Macro | It makes |
+|---|---|
+| [%sdtm_inventory](sdtm_inventory.md) | Lists the physical columns of selected SDTM members with their types, lengths, labels and formats. |
+| [%sdtm_supp](sdtm_supp.md) | Adds selected character qualifiers from a SUPP domain by study and subject, with an optional numeric parent sequence. |
+| [%adam_date](adam_date.md) | Derives a numeric analysis date from an ISO 8601 SDTM date or local timestamp. |
+| [%adam_adsl](adam_adsl.md) | Builds a single period subject data set from DM and qualifying EX records. |
+| [%adam_ae](adam_ae.md) | Builds a single period adverse event analysis data set from AE and ADSL. |
+| [%adam_bds](adam_bds.md) | Builds observed single period BDS records from an SDTM findings domain such as VS or LB. |
+| [%adam_change](adam_change.md) | Selects the latest eligible nonmissing baseline per group. |
+| [%adam_visit](adam_visit.md) | Maps analysis days to disjoint inclusive windows supplied by the caller. |
+| [%adam_check](adam_check.md) | Checks structural invariants of the single period data sets produced by this library. |
+| [%adam_compare](adam_compare.md) | Compares specified columns of two independent data sets by a complete unique key. |
+
 ## Describe the data {#describe}
 
 Counts, percents, descriptive statistics, rates, and the records a count needs.

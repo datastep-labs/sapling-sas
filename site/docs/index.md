@@ -1,8 +1,14 @@
 # Sapling SAS macros
 
-SAS macros for the tables, listings and figures of clinical trials. A program that uses them reads like the table
-it makes. Every number the table prints is also written, with its full value, to a
-[numbers file](glossary.md) that a second program can check.
+Derive analysis datasets from SDTM, check the results and create clinical tables, listings and figures in SAS. Start with one question from the public CDISC pilot and follow the answer from source records to reviewed output.
+
+**Which four adverse events change when the follow-up window shrinks?** Edit one decision, inspect the SAS it generates and run an independent comparison. The [SDTM to ADaM guide](adam/index.md) includes worked ADSL, ADAE, ADVS and ADLB examples.
+
+[Run the pilot](adam/workshop.md){ .md-button .md-button--primary }
+[Find a macro](reference/index.md){ .md-button }
+[Check a result](adam/quality.md){ .md-button }
+
+For tables, every printed number also goes to a [numbers file](glossary.md) at full precision so a second program can check it.
 
 !!! success "Proven against pharmaverse"
     On six published outputs of the R Consortium R Submission Pilot 1 and the pharmaverse examples, **2,181 of 2,196
@@ -68,6 +74,9 @@ Sex
 
 <div class="grid cards" markdown>
 
+- **[The free book, with an online lab](https://datastep-studio.pages.dev/sapling-book/)**: learn the macros chapter
+  by chapter on the CDISC pilot study, from SDTM to ADaM, tables, listings and figures. Every program runs in your
+  browser, with a free SAS OnDemand for Academics account.
 - **[Tutorial](tutorial/index.md)**: make your first table from the example data, step by step.
 - **[How-to guides](how-to/index.md)**: make a demographic table, an adverse event table, a model table, a figure.
 - **[Reference](reference/index.md)**: every macro, its parameters, its result, an example and its output.
@@ -77,10 +86,6 @@ Sex
 
 ## License
 
-The macros are source available, not open source: the code and the proof are public to read. The terms of use are
-in the [LICENSE](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE) of the repository.
+Read the [source](https://github.com/datastep-labs/sapling-sas/tree/main/macros), [examples](https://github.com/datastep-labs/sapling-sas-lab/tree/main/macro-examples) and [teaching checks](https://github.com/datastep-labs/sapling-sas-lab/tree/main/qc). Production use requires a paid license subject to the Early Access terms of your [version](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE). For pricing, contact DataStep Labs at [datastep.studio@gmail.com](mailto:datastep.studio@gmail.com).
 
-To use the macros for a commercial purpose, and for the price, write to DataStep Labs:
-[datastep.studio@gmail.com](mailto:datastep.studio@gmail.com).
-
-This manual describes the library version 1.10.0.
+This manual describes the library version 1.11.0.

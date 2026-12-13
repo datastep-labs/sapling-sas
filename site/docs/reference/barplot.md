@@ -4,6 +4,8 @@ Draws bars of the percent of each category by group as PNG and RTF files and ret
 
 **Procedure:** PROC FREQ, PROC SGPANEL · **Family:** [Figures](index.md#figures)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/barplot.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/barplot.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/barplot.sas)
+
 ## Syntax
 
 ```sas
@@ -221,4 +223,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %barplot](https://github.com/datastep-labs/sapling-sas/blob/main/macros/barplot.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

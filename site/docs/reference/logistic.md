@@ -4,6 +4,8 @@ Returns the odds ratios of pairs of groups from a logistic regression, with thei
 
 **Procedure:** PROC LOGISTIC (LSMEANS) · **Family:** [Compare groups with a model](index.md#models)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/logistic.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/logistic.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/logistic.sas)
+
 ## Syntax
 
 ```sas
@@ -177,4 +179,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %logistic](https://github.com/datastep-labs/sapling-sas/blob/main/macros/logistic.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

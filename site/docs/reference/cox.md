@@ -4,6 +4,8 @@ Returns the hazard ratio of pairs of groups from a Cox proportional hazards mode
 
 **Procedure:** PROC PHREG (LSMEANS); PROC LIFETEST for pvalue=logrank · **Family:** [Time to an event](index.md#time)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/cox.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/cox.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/cox.sas)
+
 ## Syntax
 
 ```sas
@@ -285,4 +287,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %cox](https://github.com/datastep-labs/sapling-sas/blob/main/macros/cox.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

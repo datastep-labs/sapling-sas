@@ -1447,6 +1447,266 @@ RUN;
 TITLE;
 FOOTNOTE;
 
+/* %adam_adsl: https://datastep-labs.github.io/sapling-sas/reference/adam_adsl/ */
+DATA ex_dm;
+  studyid = 'DEMO';
+  siteid  = '01';
+  age     = 61;
+  ageu    = 'YEARS';
+  sex     = 'F';
+  race    = 'ASIAN';
+  arm     = 'Active';
+  actarm  = arm;
+  usubjid = 'DEMO-01';
+  subjid  = '01';
+  OUTPUT;
+  usubjid = 'DEMO-02';
+  subjid  = '02';
+  OUTPUT;
+RUN;
+DATA ex_dose;
+  studyid = 'DEMO';
+  usubjid = 'DEMO-01';
+  exseq   = 1;
+  exdose  = 2;
+  exstdtc = '2024-03-01';
+  exendtc = '2024-03-14';
+RUN;
+* Keep both subjects and flag only the exposed subject.;
+%adam_adsl(
+      data   = work.ex_dm
+    , from   = work.ex_dose
+    , where  = (exdose > 0)
+    , safety = exposed
+    , out    = ex_subjects
+ )
+TITLE;
+FOOTNOTE;
+
+/* %adam_ae: https://datastep-labs.github.io/sapling-sas/reference/adam_ae/ */
+DATA ex_sl;
+  studyid = 'DEMO';
+  usubjid = '01';
+  trt01p  = 'Active';
+  trt01a  = 'Active';
+  trtsdt  = '01MAR2024'D;
+  trtedt  = '31MAR2024'D;
+RUN;
+DATA ex_ae;
+  studyid = 'DEMO';
+  usubjid = '01';
+  aeseq   = 7;
+  aeterm  = 'Example event';
+  aestdtc = '2024-04-04';
+  aeendtc = '2024-04-05';
+RUN;
+* Use the prespecified seven day follow up interval.;
+%adam_ae(
+      data = work.ex_ae
+    , from = work.ex_sl
+    , days = 7
+    , out  = ex_events
+ )
+TITLE;
+FOOTNOTE;
+
+/* %adam_bds: https://datastep-labs.github.io/sapling-sas/reference/adam_bds/ */
+DATA ex_sl;
+  studyid = 'DEMO';
+  usubjid = '01';
+  trt01p  = 'Active';
+  trt01a  = 'Active';
+  trtsdt  = '01MAR2024'D;
+  trtedt  = '31MAR2024'D;
+RUN;
+DATA ex_vs;
+  studyid  = 'DEMO';
+  usubjid  = '01';
+  vsseq    = 3;
+  vstestcd = 'SYSBP';
+  vsstresn = 132;
+  vsstresu = 'mmHg';
+  vsdtc    = '2024-03-08';
+RUN;
+DATA ex_map;
+  testcd  = 'SYSBP';
+  unit    = 'mmHg';
+  paramcd = 'SBP';
+  param   = 'Systolic Blood Pressure (mmHg)';
+RUN;
+* Map an observed result to a parameter with units.;
+%adam_bds(
+      data   = work.ex_vs
+    , from   = work.ex_sl
+    , domain = VS
+    , map    = ex_map
+    , out    = ex_bds
+ )
+TITLE;
+FOOTNOTE;
+
+/* %adam_change: https://datastep-labs.github.io/sapling-sas/reference/adam_change/ */
+DATA ex_measures;
+  studyid = 'DEMO';
+  usubjid = '01';
+  paramcd = 'SBP';
+  DO aseq = 1 TO 3;
+    ady  = CHOOSEN(aseq, -1, 7, 9);
+    adt  = CHOOSEN(aseq, '29FEB2024'D, '07MAR2024'D, '09MAR2024'D);
+    aval = CHOOSEN(aseq, 120, 132, 117);
+    OUTPUT;
+  END;
+RUN;
+* Use the last pre-treatment result for post-treatment changes.;
+%adam_change(
+      data  = work.ex_measures
+    , where = (NOT MISSING(ady) AND ady < 0)
+    , post  = (ady > 0)
+    , out   = ex_change
+ )
+TITLE;
+FOOTNOTE;
+
+/* %adam_check: https://datastep-labs.github.io/sapling-sas/reference/adam_check/ */
+DATA ex_check;
+  studyid = 'DEMO';
+  usubjid = '01';
+  subjid  = '01';
+  siteid  = 'A';
+  age     = 61;
+  ageu    = 'YEARS';
+  sex     = 'F';
+  race    = 'ASIAN';
+  arm     = 'Active';
+  trt01p  = arm;
+  trt01a  = arm;
+  trtsdt  = '01MAR2024'D;
+  trtedt  = '31MAR2024'D;
+RUN;
+* Check unique subject keys and treatment dates.;
+%adam_check(
+      data = work.ex_check
+    , kind = ADSL
+    , out  = ex_checked
+ )
+TITLE;
+FOOTNOTE;
+
+/* %adam_compare: https://datastep-labs.github.io/sapling-sas/reference/adam_compare/ */
+DATA ex_prod;
+  usubjid = '01';
+  count   = 3;
+  OUTPUT;
+  usubjid = '02';
+  count   = 6;
+  OUTPUT;
+RUN;
+DATA ex_ref;
+  usubjid = '01';
+  count   = 4;
+RUN;
+* Identify the changed count and the missing second subject.;
+%adam_compare(
+      data = work.ex_prod
+    , from = work.ex_ref
+    , by   = usubjid
+    , vars = count
+    , out  = ex_diffs
+ )
+TITLE;
+FOOTNOTE;
+
+/* %adam_date: https://datastep-labs.github.io/sapling-sas/reference/adam_date/ */
+DATA ex_dates;
+  aestdtc = '2024-02';
+  trtsdt  = '01MAR2024'D;
+RUN;
+* Use month end for an explicitly specified sensitivity analysis.;
+%adam_date(
+      data    = work.ex_dates
+    , date    = aestdtc
+    , anchor  = trtsdt
+    , partial = last
+    , day     = astdt
+    , flagvar = astdtf
+    , relday  = astdy
+    , out     = ex_dated
+ )
+TITLE;
+FOOTNOTE;
+
+/* %adam_visit: https://datastep-labs.github.io/sapling-sas/reference/adam_visit/ */
+DATA ex_measures;
+  studyid = 'DEMO';
+  usubjid = '01';
+  paramcd = 'SBP';
+  DO aseq = 1 TO 3;
+    ady  = CHOOSEN(aseq, -1, 7, 9);
+    adt  = CHOOSEN(aseq, '29FEB2024'D, '07MAR2024'D, '09MAR2024'D);
+    aval = CHOOSEN(aseq, 120, 132, 117);
+    OUTPUT;
+  END;
+RUN;
+DATA ex_windows;
+  avisit   = 'Week 1';
+  avisitn  = 1;
+  awlo     = 6;
+  awhi     = 10;
+  awtarget = 8;
+RUN;
+* Resolve a tie between Days 7 and 9 in favour of Day 9.;
+%adam_visit(
+      data  = work.ex_measures
+    , from  = work.ex_windows
+    , where = (NOT MISSING(aval))
+    , tie   = later
+    , out   = ex_visits
+ )
+TITLE;
+FOOTNOTE;
+
+/* %sdtm_inventory: https://datastep-labs.github.io/sapling-sas/reference/sdtm_inventory/ */
+DATA ex_dm;
+  LENGTH studyid usubjid $12;
+  studyid = 'DEMO';
+  usubjid = '01';
+RUN;
+* Inspect the available columns before mapping a domain.;
+%sdtm_inventory(
+      lib     = work
+    , domains = ex_dm
+    , out     = ex_catalog
+ )
+TITLE;
+FOOTNOTE;
+
+/* %sdtm_supp: https://datastep-labs.github.io/sapling-sas/reference/sdtm_supp/ */
+DATA ex_ae;
+  studyid = 'DEMO';
+  usubjid = '01';
+  aeseq   = 7;
+RUN;
+DATA ex_supp;
+  studyid  = 'DEMO';
+  usubjid  = '01';
+  rdomain  = 'AE';
+  idvar    = 'AESEQ';
+  idvarval = '7';
+  qnam     = 'REVIEW';
+  qval     = 'Y';
+RUN;
+* Add a supplemental qualifier to its parent event.;
+%sdtm_supp(
+      data   = work.ex_ae
+    , from   = work.ex_supp
+    , domain = AE
+    , idvar  = aeseq
+    , qnam   = review
+    , out    = ex_updated
+ )
+TITLE;
+FOOTNOTE;
+
 /* %locf: https://datastep-labs.github.io/sapling-sas/reference/locf/ */
 * Copies the systolic records of the analysis visits.;
 DATA vs;

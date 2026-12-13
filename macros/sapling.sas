@@ -73,6 +73,16 @@
 %INCLUDE "&spl_root./macros/summarize_groups.sas";
 %INCLUDE "&spl_root./macros/param_wide.sas";
 %INCLUDE "&spl_root./macros/tte.sas";
+%INCLUDE "&spl_root./macros/sdtm_inventory.sas";
+%INCLUDE "&spl_root./macros/sdtm_supp.sas";
+%INCLUDE "&spl_root./macros/adam_date.sas";
+%INCLUDE "&spl_root./macros/adam_adsl.sas";
+%INCLUDE "&spl_root./macros/adam_ae.sas";
+%INCLUDE "&spl_root./macros/adam_bds.sas";
+%INCLUDE "&spl_root./macros/adam_change.sas";
+%INCLUDE "&spl_root./macros/adam_visit.sas";
+%INCLUDE "&spl_root./macros/adam_check.sas";
+%INCLUDE "&spl_root./macros/adam_compare.sas";
 %INCLUDE "&spl_root./macros/_spl_arg.sas";
 %INCLUDE "&spl_root./macros/_spl_call.sas";
 %INCLUDE "&spl_root./macros/_spl_program.sas";
@@ -103,3 +113,8 @@
 %INCLUDE "&spl_root./macros/_spl_figure_dodge.sas";
 %INCLUDE "&spl_root./macros/_spl_figure_par.sas";
 %INCLUDE "&spl_root./macros/_spl_figure_outpar.sas";
+%INCLUDE "&spl_root./macros/_spl_adam.sas";
+%INCLUDE "&spl_root./macros/_spl_adkey.sas";
+%INCLUDE "&spl_root./macros/_spl_adwork.sas";
+%INCLUDE "&spl_root./macros/_spl_isodate.sas";
+%INCLUDE "&spl_root./macros/_spl_adjoin.sas";

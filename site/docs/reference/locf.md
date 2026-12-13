@@ -4,6 +4,8 @@ Adds last-observation-carried-forward records (DTYPE = 'LOCF') to the analysis w
 
 **Procedure:** PROC SORT, a DATA step (SET POINT=) · **Family:** [ADaM steps](index.md#adam)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/locf.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/locf.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/locf.sas)
+
 ## Syntax
 
 ```sas
@@ -127,4 +129,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %locf](https://github.com/datastep-labs/sapling-sas/blob/main/macros/locf.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

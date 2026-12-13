@@ -4,6 +4,8 @@ Makes a table of the descriptive statistics of each variable by group, parameter
 
 **Procedure:** none of its own (those of %describe, %table) · **Family:** [Tables in one call](index.md#onecall)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/table_visit.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/table_visit.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/table_visit.sas)
+
 ## Syntax
 
 ```sas
@@ -269,4 +271,4 @@ Checked against its long program, written out by hand: the same display data set
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %table_visit](https://github.com/datastep-labs/sapling-sas/blob/main/macros/table_visit.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

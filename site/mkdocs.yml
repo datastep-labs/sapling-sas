@@ -1,10 +1,15 @@
 site_name: Sapling SAS macros
-site_description: SAS macros for the tables, listings and figures of clinical trials, proven against pharmaverse references.
+site_description: Build and check ADaM datasets from SDTM, then create clinical tables, listings and figures in SAS.
 site_url: https://datastep-labs.github.io/sapling-sas/
 repo_url: https://github.com/datastep-labs/sapling-sas
 repo_name: datastep-labs/sapling-sas
 edit_uri: ""
 copyright: Copyright 2026 DataStep Labs. The macros are source available under a commercial license. Commercial use and price - <a href="mailto:datastep.studio@gmail.com">datastep.studio@gmail.com</a>
+
+extra_javascript:
+  - assets/variables.js
+extra_css:
+  - assets/variables.css
 
 theme:
   name: material
@@ -56,6 +61,16 @@ nav:
   - Home: index.md
   - Tutorial:
       - tutorial/index.md
+  - SDTM to ADaM:
+      - adam/index.md
+      - Run the pilot: adam/workshop.md
+      - Find a variable: adam/variables.md
+      - Account for subjects: adam/subjects.md
+      - Classify events: adam/events.md
+      - Map findings: adam/findings.md
+      - Edit the metadata: adam/metadata.md
+      - Work with an agent: adam/agents.md
+      - Compare and qualify: adam/quality.md
   - How-to guides:
       - how-to/index.md
       - how-to/own-program.md
@@ -72,6 +87,17 @@ nav:
       - Start a program:
           - "%study": reference/study.md
           - "%import_xpt": reference/import_xpt.md
+      - Build ADaM from SDTM:
+          - "%sdtm_inventory": reference/sdtm_inventory.md
+          - "%sdtm_supp": reference/sdtm_supp.md
+          - "%adam_date": reference/adam_date.md
+          - "%adam_adsl": reference/adam_adsl.md
+          - "%adam_ae": reference/adam_ae.md
+          - "%adam_bds": reference/adam_bds.md
+          - "%adam_change": reference/adam_change.md
+          - "%adam_visit": reference/adam_visit.md
+          - "%adam_check": reference/adam_check.md
+          - "%adam_compare": reference/adam_compare.md
       - Describe the data:
           - "%describe": reference/describe.md
           - "%freq": reference/freq.md

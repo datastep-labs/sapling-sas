@@ -4,6 +4,8 @@ Returns the descriptive statistics of a numeric variable in each group: n, mean,
 
 **Procedure:** PROC MEANS · **Family:** [Describe the data](index.md#describe)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/describe.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/describe.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/describe.sas)
+
 ## Syntax
 
 ```sas
@@ -237,4 +239,4 @@ The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ER
 
 Used in the proof against pharmaverse: [t14_2_01](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/t14_2_01.sas) (R Submission Pilot 1), [t14_3_01](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/t14_3_01.sas) (R Submission Pilot 1), [t14_3_02](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/t14_3_02.sas) (R Submission Pilot 1), [demographic](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pharmaverse/programs/demographic.sas) (pharmaverse examples). See [what the proof shows](../explanation/proof.md).
 
-[Source of %describe](https://github.com/datastep-labs/sapling-sas/blob/main/macros/describe.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

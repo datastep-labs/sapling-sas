@@ -4,6 +4,8 @@ Makes a table of a continuous endpoint in one call: descriptive statistics, and 
 
 **Procedure:** none of its own (those of %describe, %lsmeans, %mmrm, %table) · **Family:** [Tables in one call](index.md#onecall)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/table_model.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/table_model.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/table_model.sas)
+
 ## Syntax
 
 ```sas
@@ -256,4 +258,4 @@ Checked against its long program, written out by hand: the same display data set
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %table_model](https://github.com/datastep-labs/sapling-sas/blob/main/macros/table_model.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

@@ -4,6 +4,8 @@ Makes a table from the stacked results in one call: [%columns](columns.md), [%ar
 
 **Procedure:** none of its own (those of %columns, %ard, %layout, %print) · **Family:** [Tables in one call](index.md#onecall)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/table.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/table.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/table.sas)
+
 ## Syntax
 
 ```sas
@@ -195,4 +197,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %table](https://github.com/datastep-labs/sapling-sas/blob/main/macros/table.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

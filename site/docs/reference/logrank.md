@@ -4,6 +4,8 @@ Returns the p-value of the log-rank test that compares the time to an event betw
 
 **Procedure:** PROC LIFETEST (STRATA) · **Family:** [Time to an event](index.md#time)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/logrank.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/logrank.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/logrank.sas)
+
 ## Syntax
 
 ```sas
@@ -132,4 +134,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %logrank](https://github.com/datastep-labs/sapling-sas/blob/main/macros/logrank.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

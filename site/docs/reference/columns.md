@@ -4,6 +4,8 @@ Returns the columns of a table: one row per column, with its N and the header th
 
 **Procedure:** PROC SUMMARY · **Family:** [Build a table](index.md#table)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/columns.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/columns.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/columns.sas)
+
 ## Syntax
 
 ```sas
@@ -231,4 +233,4 @@ The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ER
 
 Used in the proof against pharmaverse: [t14_2_01](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/t14_2_01.sas) (R Submission Pilot 1), [t14_3_01](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/t14_3_01.sas) (R Submission Pilot 1), [t14_3_02](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/t14_3_02.sas) (R Submission Pilot 1), [adverse_events](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pharmaverse/programs/adverse_events.sas) (pharmaverse examples), [demographic](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pharmaverse/programs/demographic.sas) (pharmaverse examples). See [what the proof shows](../explanation/proof.md).
 
-[Source of %columns](https://github.com/datastep-labs/sapling-sas/blob/main/macros/columns.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

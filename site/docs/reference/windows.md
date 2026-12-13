@@ -1,8 +1,10 @@
-# %windows
+# %windows {#macro-windows}
 
 Puts each record into its analysis window by its study day, and gives it AVISIT, AVISITN and the window variables.
 
 **Procedure:** DATA steps (SET POINT=) · **Family:** [ADaM steps](index.md#adam)
+
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/windows.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/windows.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/windows.sas)
 
 ## Syntax
 
@@ -109,4 +111,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %windows](https://github.com/datastep-labs/sapling-sas/blob/main/macros/windows.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

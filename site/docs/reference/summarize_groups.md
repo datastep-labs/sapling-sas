@@ -4,6 +4,8 @@ Returns one record per group with the sum, mean, largest or smallest value of ea
 
 **Procedure:** PROC SUMMARY · **Family:** [ADaM steps](index.md#adam)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/summarize_groups.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/summarize_groups.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/summarize_groups.sas)
+
 ## Syntax
 
 ```sas
@@ -99,4 +101,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %summarize_groups](https://github.com/datastep-labs/sapling-sas/blob/main/macros/summarize_groups.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

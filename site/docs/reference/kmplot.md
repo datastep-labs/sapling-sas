@@ -4,6 +4,8 @@ Draws the Kaplan-Meier curve of each group as PNG and RTF files and returns the 
 
 **Procedure:** PROC LIFETEST, PROC SUMMARY, PROC SGPANEL · **Family:** [Figures](index.md#figures)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/kmplot.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/kmplot.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/kmplot.sas)
+
 ## Syntax
 
 ```sas
@@ -269,4 +271,4 @@ The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ER
 
 Used in the proof against pharmaverse: [f14_1](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/f14_1.sas) (R Submission Pilot 1). See [what the proof shows](../explanation/proof.md).
 
-[Source of %kmplot](https://github.com/datastep-labs/sapling-sas/blob/main/macros/kmplot.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

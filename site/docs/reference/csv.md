@@ -4,6 +4,8 @@ Writes the records of a listing, or the numbers of a figure, to a CSV file.
 
 **Procedure:** DATA steps (FILE, PUT) · **Family:** [Build a table](index.md#table)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/csv.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/csv.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/csv.sas)
+
 ## Syntax
 
 ```sas
@@ -110,4 +112,4 @@ The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ER
 
 Used in the proof against pharmaverse: [f14_1](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/f14_1.sas) (R Submission Pilot 1). See [what the proof shows](../explanation/proof.md).
 
-[Source of %csv](https://github.com/datastep-labs/sapling-sas/blob/main/macros/csv.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

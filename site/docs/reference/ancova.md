@@ -4,6 +4,8 @@ Returns the Type III p-value of one numeric term in a linear model, such as the 
 
 **Procedure:** PROC GLM · **Family:** [Test the groups](index.md#tests)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/ancova.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/ancova.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/ancova.sas)
+
 ## Syntax
 
 ```sas
@@ -123,4 +125,4 @@ The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ER
 
 Used in the proof against pharmaverse: [t14_3_01](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/t14_3_01.sas) (R Submission Pilot 1). See [what the proof shows](../explanation/proof.md).
 
-[Source of %ancova](https://github.com/datastep-labs/sapling-sas/blob/main/macros/ancova.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

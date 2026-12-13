@@ -4,6 +4,8 @@ Returns the exposure-adjusted incidence rate of each group, with its exact Poiss
 
 **Procedure:** PROC FREQ, PROC MEANS, CINV · **Family:** [Describe the data](index.md#describe)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/rate.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/rate.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/rate.sas)
+
 ## Syntax
 
 ```sas
@@ -205,4 +207,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %rate](https://github.com/datastep-labs/sapling-sas/blob/main/macros/rate.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

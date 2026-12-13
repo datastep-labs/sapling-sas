@@ -4,6 +4,8 @@ Counts the subjects in each category and group, with their percent of the subjec
 
 **Procedure:** PROC FREQ · **Family:** [Describe the data](index.md#describe)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/freq.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/freq.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/freq.sas)
+
 ## Syntax
 
 ```sas
@@ -300,4 +302,4 @@ The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ER
 
 Used in the proof against pharmaverse: [t14_2_01](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pilot1/programs/t14_2_01.sas) (R Submission Pilot 1), [adverse_events](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pharmaverse/programs/adverse_events.sas) (pharmaverse examples), [demographic](https://github.com/datastep-labs/sapling-sas/blob/main/proof/pharmaverse/programs/demographic.sas) (pharmaverse examples). See [what the proof shows](../explanation/proof.md).
 
-[Source of %freq](https://github.com/datastep-labs/sapling-sas/blob/main/macros/freq.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

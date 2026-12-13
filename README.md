@@ -1,11 +1,17 @@
 # Sapling SAS macros
 
-A SAS macro library for the tables, listings and figures of clinical trials, and its proof: the macros give the same
-numbers as public pharmaverse references, number by number.
+Build analysis datasets from SDTM, compare results and produce clinical tables, listings and figures in SAS.
+
+## Try a rule change
+
+[Watch the walkthrough](https://datastep-studio.pages.dev/sapling-book/workshop/) · [Download the SAS starter and offline book](https://datastep-studio.pages.dev/sapling-book/workshop/#downloads) · [Open the rule editor](https://datastep-studio.pages.dev/sapling-book/workshop/editor.html)
+
+Start with [the SDTM to ADaM guide](https://datastep-labs.github.io/sapling-sas/adam/). The [public pilot](https://github.com/datastep-labs/sapling-sas-lab/tree/main/adam-workshop) shows how a 30-day and a seven-day event rule give different answers for four events. Trace the decision from [metadata](https://github.com/datastep-labs/sapling-sas-lab/tree/main/adam-workshop/window-7/study.adam-plan.json) to [SAS](https://github.com/datastep-labs/sapling-sas-lab/tree/main/adam-workshop/window-7/derive.sas) and the [independent check](https://github.com/datastep-labs/sapling-sas-lab/tree/main/adam-workshop/check-events.sas). [Work through the exercise in the book](https://datastep-studio.pages.dev/sapling-book/adam/09-rule-workshop/).
 
 ## Definitions and examples
 
 - **Read the code** in [macros/](macros/). Start with [the definition of `%describe`](macros/describe.sas#L146).
+- **Check a result** with the [independent check for `%describe`](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/describe.sas) or [all QC programs](https://github.com/datastep-labs/sapling-sas-lab/tree/main/qc).
 - **Run a program** in [sapling-sas-lab](https://github.com/datastep-labs/sapling-sas-lab/tree/main). Open [the `%describe` example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/describe.sas) or [browse all examples](https://github.com/datastep-labs/sapling-sas-lab/tree/main/macro-examples).
 
 [Find a definition and its example in the book](https://datastep-studio.pages.dev/sapling-book/appendix/macros/).

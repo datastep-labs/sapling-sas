@@ -10,6 +10,11 @@ its price, write to [datastep.studio@gmail.com](mailto:datastep.studio@gmail.com
 one program, [examples/tutorial.sas](https://github.com/datastep-labs/sapling-sas/blob/main/examples/tutorial.sas): you
 learn more by submitting the steps one at a time, as below.
 
+!!! tip "No SAS 9.4 at hand?"
+    The free book [Sapling SAS macros](https://datastep-studio.pages.dev/sapling-book/) has a ready online lab: the
+    macros, the programs and the study data in your browser, with a free SAS OnDemand for Academics account. It goes
+    on from this table to ADaM, listings, figures and statistics.
+
 ## The example data
 
 The folder `examples/data` holds the example data: eight data sets of the R packages `pharmaverseadam` and

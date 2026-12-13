@@ -4,6 +4,8 @@ Copies SAS transport files (XPORT version 5, .xpt) into SAS data sets in a folde
 
 **Procedure:** LIBNAME XPORT, PROC COPY · **Family:** [Start a program](index.md#start)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/import_xpt.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/import_xpt.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/import_xpt.sas)
+
 ## Syntax
 
 ```sas
@@ -80,4 +82,4 @@ The ADaM and SDTM transport files of a made-up study: every program ran with a c
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %import_xpt](https://github.com/datastep-labs/sapling-sas/blob/main/macros/import_xpt.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)

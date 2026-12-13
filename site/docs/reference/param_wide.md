@@ -4,6 +4,8 @@ Returns the values of several parameters side by side: one record per group, wit
 
 **Procedure:** PROC SORT, MERGE · **Family:** [ADaM steps](index.md#adam)
 
+[Definition](https://github.com/datastep-labs/sapling-sas/blob/main/macros/param_wide.sas) · [Lab example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/param_wide.sas) · [QC program](https://github.com/datastep-labs/sapling-sas-lab/blob/main/qc/param_wide.sas)
+
 ## Syntax
 
 ```sas
@@ -109,4 +111,4 @@ The known answers and test cases are kept with the development of the library, n
 
 The examples of this page ran on SAS 9.4 M9 on 2026-11-27, with a log free of ERROR and WARNING.
 
-[Source of %param_wide](https://github.com/datastep-labs/sapling-sas/blob/main/macros/param_wide.sas)
+[How to read a check](../adam/quality.md) · [All definitions, examples and checks](https://datastep-studio.pages.dev/sapling-book/appendix/macros/)
