@@ -3,7 +3,7 @@
 Read a definition here or open its runnable example in [sapling-sas-lab](https://github.com/datastep-labs/sapling-sas-lab/tree/main).
 The [book](https://datastep-studio.pages.dev/sapling-book/appendix/macros/) groups the macros by task.
 
-**Production use requires a paid Sapling license.** [Contact DataStep Labs](mailto:datastep.studio@gmail.com) for pricing.
+**Production use requires a paid Sapling license.** For pricing, contact DataStep Labs at [datastep.studio@gmail.com](mailto:datastep.studio@gmail.com).
 If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
 
 | Definition | Lab example | Reference |
