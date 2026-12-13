@@ -3,6 +3,18 @@
 A SAS macro library for the tables, listings and figures of clinical trials, and its proof: the macros give the same
 numbers as public pharmaverse references, number by number.
 
+## Definitions and examples
+
+- **Read the code** in [macros/](macros/). Start with [the definition of `%describe`](macros/describe.sas#L146).
+- **Run a program** in [sapling-sas-lab](https://github.com/datastep-labs/sapling-sas-lab/tree/main). Open [the `%describe` example](https://github.com/datastep-labs/sapling-sas-lab/blob/main/macro-examples/describe.sas) or [browse all examples](https://github.com/datastep-labs/sapling-sas-lab/tree/main/macro-examples).
+
+[Find a definition and its example in the book](https://datastep-studio.pages.dev/sapling-book/appendix/macros/).
+
+**Production use requires a paid Sapling license.** [Contact DataStep Labs](mailto:datastep.studio@gmail.com) for pricing.
+If your version grants free use during [Early Access](https://github.com/datastep-labs/sapling-sas/blob/main/LICENSE), that exception lasts until your entitlement ends.
+
+## Manual and validation
+
 **The manual: [https://datastep-labs.github.io/sapling-sas/](https://datastep-labs.github.io/sapling-sas/)**: a tutorial, how-to guides, a reference page for every macro with
 its example and the real output of that example, and the explanation of the design and the proof.
 
